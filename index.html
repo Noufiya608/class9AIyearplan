@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="slides-format" content="viewport" />
+  <title>Class 9 AI Curriculum Year Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-bg: #F0F7FF;
+      --color-bg-deep: #E6F0FB;
+      --color-surface: #FFFFFF;
+      --color-text: #10233F;
+      --color-text-secondary: #304A68;
+      --color-text-muted: #64748B;
+      --color-accent-1: #2563EB;
+      --color-accent-2: #F97066;
+      --color-accent-3: #D4A574;
+      --color-glass-bg: rgba(255,255,255,0.85);
+      --color-glass-border: rgba(16,35,63,0.08);
+      --color-vignette: rgba(0,0,0,0.05);
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+  </style>
+  <style>
+    :root { --color-bg: #F0F7FF; --color-text: #10233F; --glow-color-rgb: 37,99,235; --color-glass-bg: rgba(255,255,255,0.85); --color-glass-border: rgba(16,35,63,0.08); }
+    * { box-sizing: border-box; }
+    html, body { background: var(--color-bg); margin: 0; }
+    body { font-family: var(--font-body); color: var(--color-text); overflow: hidden; height: 100vh; width: 100vw; }
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide { position: absolute; inset: 0; background: var(--color-bg); display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.97); transition: opacity .6s ease, transform .6s ease; pointer-events: none; overflow: hidden; }
+    .slide.active { opacity: 1; transform: scale(1); pointer-events: all; }
+    .slide > .content { position: relative; z-index: 2; width: 100%; max-width: 1180px; padding: clamp(1.5rem, 3vw, 3rem); }
+    .nav-controls { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; z-index: 100; background: var(--color-glass-bg); backdrop-filter: blur(10px); padding: 10px 18px; border-radius: 999px; border: 1px solid var(--color-glass-border); }
+    .nav-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: white; color: #2563EB; cursor: pointer; font-size: 1.1rem; }
+    .slide-dots { display: flex; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(37,99,235,.2); cursor: pointer; }
+    .dot.active { background: #2563EB; transform: scale(1.2); }
+    .slide-counter { min-width: 48px; font-size: .85rem; color: #64748B; }
+    .reveal { opacity: 0; transform: translateY(18px); }
+    .gradient-mesh { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .14; animation: float 14s ease-in-out infinite; }
+    .blob:nth-child(2) { animation-duration: 18s; }
+    .blob:nth-child(3) { animation-duration: 22s; }
+    @keyframes float { 0%,100% { transform: translate(0,0) scale(1);} 50% { transform: translate(35px,-30px) scale(1.08);} }
+    .card { background: rgba(255,255,255,0.88); border: 1px solid rgba(16,35,63,0.08); box-shadow: 0 14px 34px rgba(37,99,235,0.08); border-radius: 24px; }
+    .tag { display:inline-block; padding: .35rem .8rem; border-radius: 999px; background: rgba(37,99,235,.1); color:#2563EB; font-size:.8rem; font-weight:700; letter-spacing:.03em; }
+    .module-card { min-height: 220px; }
+    .week-box { border-left: 4px solid #2563EB; }
+    .hero-emoji { font-size: 104px; line-height: 1; animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
+    .mini { font-size:.86rem; color:#5b6f88; }
+    .lo-card { border-top: 5px solid #F97066; }
+    .table-grid { display:grid; grid-template-columns: 1.15fr .75fr 1.2fr 1fr; gap:10px; }
+    .table-grid > div { padding: .75rem .85rem; border-radius: 14px; background: rgba(255,255,255,.88); border:1px solid rgba(16,35,63,.08); }
+  </style>
+</head>
+<body>
+<div class="deck">
+  <section class="slide active" data-slide="1">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:380px;height:380px;top:-80px;right:-60px;background:#2563EB"></div>
+      <div class="blob" style="width:270px;height:270px;bottom:-60px;left:-30px;background:#F97066"></div>
+      <div class="blob" style="width:220px;height:220px;top:38%;left:16%;background:#D4A574"></div>
+    </div>
+    <div class="content text-center">
+      <div class="hero-emoji reveal">🧠</div>
+      <h1 class="reveal" style="font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4.4rem);font-weight:800;margin:.5rem 0 1rem;">Class 9 AI Curriculum<br>Easy Year Plan</h1>
+      <p class="reveal" style="font-size:1.12rem;color:#4d6480;max-width:780px;margin:0 auto;">7 months • 28 weeks • 1 class per week • intermediate level with concepts, coding, ML basics, tools, and final project</p>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="2">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-70px;right:-40px;background:#2563EB"></div><div class="blob" style="width:220px;height:220px;bottom:-50px;left:-20px;background:#F97066"></div></div>
+    <div class="content">
+      <div class="tag reveal">Course Overview</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.5rem;font-weight:800;margin:.7rem 0;">Year plan at a glance</h2>
+      <div class="grid grid-cols-2 gap-6 mt-8">
+        <div class="card p-7 reveal"><div class="mini">Duration</div><div style="font-size:2.1rem;font-weight:800;color:#2563EB;">28 Weeks</div><p class="mini">One guided session every week across 7 months.</p></div>
+        <div class="card p-7 reveal"><div class="mini">Goal</div><div style="font-size:2.1rem;font-weight:800;color:#2563EB;">How AI Works</div><p class="mini">Students move from AI ideas to coding, data, models, and project work.</p></div>
+        <div class="card p-7 reveal"><div class="mini">Level</div><div style="font-size:2.1rem;font-weight:800;color:#2563EB;">Intermediate</div><p class="mini">Builds on earlier exposure and introduces hands-on classroom practice.</p></div>
+        <div class="card p-7 reveal"><div class="mini">Outcome</div><div style="font-size:2.1rem;font-weight:800;color:#2563EB;">Concept + Practice</div><p class="mini">Children understand AI basics and create a simple AI-based final project.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="3">
+    <div class="gradient-mesh"><div class="blob" style="width:350px;height:350px;top:-60px;right:-40px;background:#D4A574"></div><div class="blob" style="width:230px;height:230px;bottom:-40px;left:-30px;background:#2563EB"></div></div>
+    <div class="content">
+      <div class="tag reveal">Modules</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.35rem;font-weight:800;margin:.7rem 0 1.2rem;">Monthly module map</h2>
+      <div class="grid grid-cols-4 gap-4 mt-6">
+        <div class="card module-card p-5 reveal"><div class="mini">Month 1</div><h3 style="margin:.3rem 0;font-size:1.1rem;font-weight:800;">AI Concepts</h3><p class="mini">Weeks 1-4</p><p>Revision plus AI, ML, DL, and types of AI through simple explanations.</p></div>
+        <div class="card module-card p-5 reveal"><div class="mini">Month 2</div><h3 style="margin:.3rem 0;font-size:1.1rem;font-weight:800;">Data Basics</h3><p class="mini">Weeks 5-8</p><p>Data collection, data types, and clean versus dirty data.</p></div>
+        <div class="card module-card p-5 reveal"><div class="mini">Month 3</div><h3 style="margin:.3rem 0;font-size:1.1rem;font-weight:800;">Introduction to Coding</h3><p class="mini">Weeks 9-12</p><p>Transition from block coding to Python basics, conditions, and loops.</p></div>
+        <div class="card module-card p-5 reveal"><div class="mini">Month 4</div><h3 style="margin:.3rem 0;font-size:1.1rem;font-weight:800;">Machine Learning</h3><p class="mini">Weeks 13-16</p><p>Training, testing, and simple classification ideas.</p></div>
+        <div class="card module-card p-5 reveal"><div class="mini">Month 5</div><h3 style="margin:.3rem 0;font-size:1.1rem;font-weight:800;">AI Tools Practical</h3><p class="mini">Weeks 17-20</p><p>Teachable Machine and simple image classifier building.</p></div>
+        <div class="card module-card p-5 reveal"><div class="mini">Month 6</div><h3 style="margin:.3rem 0;font-size:1.1rem;font-weight:800;">AI in Real Life</h3><p class="mini">Weeks 21-24</p><p>Applications in healthcare, agriculture, and education.</p></div>
+        <div class="card module-card p-5 reveal"><div class="mini">Month 7</div><h3 style="margin:.3rem 0;font-size:1.1rem;font-weight:800;">Final Project</h3><p class="mini">Weeks 25-28</p><p>Idea selection, model building, testing, presentation, and evaluation.</p></div>
+        <div class="card module-card p-5 reveal"><div class="mini">Teaching Style</div><h3 style="margin:.3rem 0;font-size:1.1rem;font-weight:800;">Hands-on</h3><p class="mini">Across all months</p><p>Quiz, discussion, coding practice, demos, case studies, and project work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="4">
+    <div class="gradient-mesh"><div class="blob" style="width:330px;height:330px;top:-70px;right:-60px;background:#2563EB"></div><div class="blob" style="width:220px;height:220px;bottom:-30px;left:-40px;background:#F97066"></div></div>
+    <div class="content">
+      <div class="tag reveal">Module 1</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">AI Concepts</h2>
+      <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="space-y-4">
+          <div class="card week-box p-5 reveal"><strong>Week 1:</strong> Revision of AI and introduction to key AI concepts.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 2:</strong> AI vs Machine Learning vs Deep Learning using simple comparisons.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 3:</strong> Types of AI - Weak AI vs Strong AI with easy examples.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 4:</strong> Quiz, discussion, and real-life examples.</div>
+        </div>
+        <div class="card lo-card p-7 reveal">
+          <h3 style="margin-top:0;font-size:1.3rem;font-weight:800;">Learning outcomes</h3>
+          <ul style="line-height:1.7; padding-left:1.1rem; margin:0;">
+            <li>Explain AI in a basic technical context.</li>
+            <li>Differentiate AI, Machine Learning, and Deep Learning.</li>
+            <li>Recognize the idea of Weak AI and Strong AI.</li>
+            <li>Connect AI concepts with real-life examples.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="5">
+    <div class="gradient-mesh"><div class="blob" style="width:330px;height:330px;top:-60px;right:-70px;background:#F97066"></div><div class="blob" style="width:220px;height:220px;bottom:-40px;left:-30px;background:#2563EB"></div></div>
+    <div class="content">
+      <div class="tag reveal">Module 2</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">Data Basics</h2>
+      <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="space-y-4">
+          <div class="card week-box p-5 reveal"><strong>Week 5:</strong> What is data and how data is collected.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 6:</strong> Types of data such as text, image, audio, and more.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 7:</strong> Clean data vs dirty data.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 8:</strong> Activity to collect and clean a simple dataset.</div>
+        </div>
+        <div class="card lo-card p-7 reveal">
+          <h3 style="margin-top:0;font-size:1.3rem;font-weight:800;">Learning outcomes</h3>
+          <ul style="line-height:1.7; padding-left:1.1rem; margin:0;">
+            <li>Understand how data is gathered and used.</li>
+            <li>Identify major types of data correctly.</li>
+            <li>Differentiate clean and dirty data.</li>
+            <li>Practice simple dataset collection and cleaning.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="6">
+    <div class="gradient-mesh"><div class="blob" style="width:330px;height:330px;top:-60px;right:-60px;background:#2563EB"></div><div class="blob" style="width:220px;height:220px;bottom:-40px;left:-20px;background:#D4A574"></div></div>
+    <div class="content">
+      <div class="tag reveal">Module 3</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">Introduction to Coding</h2>
+      <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="space-y-4">
+          <div class="card week-box p-5 reveal"><strong>Week 9:</strong> Transition from block coding to text-based coding.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 10:</strong> Python basics with variables.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 11:</strong> Conditions and loops.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 12:</strong> Practice session with small programs.</div>
+        </div>
+        <div class="card lo-card p-7 reveal">
+          <h3 style="margin-top:0;font-size:1.3rem;font-weight:800;">Learning outcomes</h3>
+          <ul style="line-height:1.7; padding-left:1.1rem; margin:0;">
+            <li>Understand the shift from block to text coding.</li>
+            <li>Use variables in simple Python programs.</li>
+            <li>Apply conditions and loops in beginner tasks.</li>
+            <li>Improve logical thinking through coding practice.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="7">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-60px;right:-60px;background:#2563EB"></div><div class="blob" style="width:230px;height:230px;bottom:-30px;left:-40px;background:#F97066"></div></div>
+    <div class="content">
+      <div class="tag reveal">Module 4</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">Machine Learning (Basic)</h2>
+      <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="space-y-4">
+          <div class="card week-box p-5 reveal"><strong>Week 13:</strong> What is Machine Learning?</div>
+          <div class="card week-box p-5 reveal"><strong>Week 14:</strong> Training vs testing concept.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 15:</strong> Simple model examples and classification idea.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 16:</strong> Activity to identify patterns like a model.</div>
+        </div>
+        <div class="card lo-card p-7 reveal">
+          <h3 style="margin-top:0;font-size:1.3rem;font-weight:800;">Learning outcomes</h3>
+          <ul style="line-height:1.7; padding-left:1.1rem; margin:0;">
+            <li>Understand Machine Learning as a part of AI.</li>
+            <li>Explain the difference between training and testing.</li>
+            <li>Recognize simple classification problems.</li>
+            <li>Understand that models learn from patterns in data.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="8">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-60px;right:-60px;background:#D4A574"></div><div class="blob" style="width:220px;height:220px;bottom:-40px;left:-30px;background:#2563EB"></div></div>
+    <div class="content">
+      <div class="tag reveal">Module 5</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">AI Tools Practical</h2>
+      <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="space-y-4">
+          <div class="card week-box p-5 reveal"><strong>Week 17:</strong> Introduction to Google Teachable Machine.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 18:</strong> Image classification demo.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 19:</strong> Build a simple image classifier.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 20:</strong> Test and improve the model.</div>
+        </div>
+        <div class="card lo-card p-7 reveal">
+          <h3 style="margin-top:0;font-size:1.3rem;font-weight:800;">Learning outcomes</h3>
+          <ul style="line-height:1.7; padding-left:1.1rem; margin:0;">
+            <li>Use Teachable Machine with teacher guidance.</li>
+            <li>Understand the steps of image classification practice.</li>
+            <li>Build a simple classifier using sample images.</li>
+            <li>Test outputs and improve results through trial and correction.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="9">
+    <div class="gradient-mesh"><div class="blob" style="width:320px;height:320px;top:-60px;right:-60px;background:#2563EB"></div><div class="blob" style="width:230px;height:230px;bottom:-40px;left:-20px;background:#F97066"></div></div>
+    <div class="content">
+      <div class="tag reveal">Module 6</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">AI in Real Life</h2>
+      <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="space-y-4">
+          <div class="card week-box p-5 reveal"><strong>Week 21:</strong> AI in healthcare.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 22:</strong> AI in agriculture.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 23:</strong> AI in education.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 24:</strong> Discussion and case studies.</div>
+        </div>
+        <div class="card lo-card p-7 reveal">
+          <h3 style="margin-top:0;font-size:1.3rem;font-weight:800;">Learning outcomes</h3>
+          <ul style="line-height:1.7; padding-left:1.1rem; margin:0;">
+            <li>Identify how AI is used in important sectors.</li>
+            <li>Relate AI ideas to practical real-world examples.</li>
+            <li>Discuss benefits and limits of AI applications.</li>
+            <li>Develop awareness of AI in everyday life and society.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="10">
+    <div class="gradient-mesh"><div class="blob" style="width:330px;height:330px;top:-60px;right:-60px;background:#F97066"></div><div class="blob" style="width:220px;height:220px;bottom:-40px;left:-30px;background:#2563EB"></div></div>
+    <div class="content">
+      <div class="tag reveal">Module 7</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">Final Project</h2>
+      <div class="grid grid-cols-2 gap-6 mt-6">
+        <div class="space-y-4">
+          <div class="card week-box p-5 reveal"><strong>Week 25:</strong> Select an AI-based project idea.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 26:</strong> Build the basic model or prototype.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 27:</strong> Test and improve the project.</div>
+          <div class="card week-box p-5 reveal"><strong>Week 28:</strong> Presentation, evaluation, and certificate.</div>
+        </div>
+        <div class="card lo-card p-7 reveal">
+          <h3 style="margin-top:0;font-size:1.3rem;font-weight:800;">Learning outcomes</h3>
+          <ul style="line-height:1.7; padding-left:1.1rem; margin:0;">
+            <li>Plan and complete a basic AI-themed project.</li>
+            <li>Apply coding, data, and model ideas in one task.</li>
+            <li>Test results and improve the final output.</li>
+            <li>Present ideas confidently to teachers and classmates.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="11">
+    <div class="gradient-mesh"><div class="blob" style="width:350px;height:350px;top:-70px;right:-60px;background:#2563EB"></div><div class="blob" style="width:250px;height:250px;bottom:-50px;left:-30px;background:#F97066"></div><div class="blob" style="width:180px;height:180px;top:46%;left:18%;background:#D4A574"></div></div>
+    <div class="content">
+      <div class="tag reveal">Overall Outcomes</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">Student learning outcomes</h2>
+      <div class="grid grid-cols-3 gap-5 mt-8">
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">Conceptual understanding</h3><p>Understand how AI works at a basic level and differentiate AI, ML, DL, and types of AI.</p></div>
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">Data skills</h3><p>Understand data collection, data types, and the difference between clean and dirty data.</p></div>
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">Programming skills</h3><p>Use variables, conditions, and loops in simple Python tasks and improve logic building.</p></div>
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">ML basics</h3><p>Understand training and testing, and get an idea of how models learn from data.</p></div>
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">Practical AI skills</h3><p>Use Teachable Machine, build a simple image classifier, and improve AI outputs.</p></div>
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">Real-world awareness</h3><p>Relate AI concepts to healthcare, agriculture, education, and project-based learning.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="12">
+    <div class="gradient-mesh"><div class="blob" style="width:350px;height:350px;top:-70px;right:-60px;background:#2563EB"></div><div class="blob" style="width:250px;height:250px;bottom:-50px;left:-30px;background:#F97066"></div></div>
+    <div class="content">
+      <div class="tag reveal">Teacher Planning</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;">Suggested classroom flow</h2>
+      <div class="grid grid-cols-3 gap-5 mt-8">
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">Start with concept</h3><p>Begin each lesson with a simple explanation, recap question, or real-life example.</p></div>
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">Add practice</h3><p>Use quizzes, coding tasks, guided demos, classification activities, and case studies.</p></div>
+        <div class="card p-6 reveal"><h3 style="margin-top:0;font-size:1.1rem;font-weight:800;">End with reflection</h3><p>Check understanding through discussion, mini outputs, presentations, and project review.</p></div>
+      </div>
+      <div class="card p-6 reveal mt-6">
+        <div class="table-grid">
+          <div><strong>Module</strong></div><div><strong>Weeks</strong></div><div><strong>Main Activity</strong></div><div><strong>Assessment</strong></div>
+          <div>AI Concepts</div><div>1-4</div><div>Concept quiz and examples</div><div>Discussion</div>
+          <div>Data Basics</div><div>5-8</div><div>Collect and clean data</div><div>Worksheet</div>
+          <div>Intro to Coding</div><div>9-12</div><div>Python small programs</div><div>Practice check</div>
+          <div>Machine Learning</div><div>13-16</div><div>Pattern recognition activity</div><div>Class task</div>
+          <div>AI Tools Practical</div><div>17-20</div><div>Teachable Machine demo</div><div>Model output review</div>
+          <div>AI in Real Life</div><div>21-24</div><div>Case studies</div><div>Oral presentation</div>
+          <div>Final Project</div><div>25-28</div><div>Build and present project</div><div>Evaluation rubric</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-slide="13">
+    <div class="gradient-mesh">
+      <div class="blob" style="width:380px;height:380px;top:-90px;right:-70px;background:#2563EB"></div>
+      <div class="blob" style="width:280px;height:280px;bottom:-60px;left:-40px;background:#F97066"></div>
+      <div class="blob" style="width:220px;height:220px;top:42%;left:18%;background:#D4A574"></div>
+    </div>
+    <div class="content text-center">
+      <div class="hero-emoji reveal">🎯</div>
+      <h2 class="reveal" style="font-family:var(--font-display);font-size:3rem;font-weight:800;margin:.6rem 0;">Intermediate, clear, practical</h2>
+      <p class="reveal" style="font-size:1.1rem;max-width:780px;margin:0 auto;color:#516982;">This Class 9 version follows the same clean pattern as the previous deck, with module-wise weekly planning and learning outcomes for easy teaching use.</p>
+    </div>
+  </section>
+</div>
+
+<div class="nav-controls" aria-label="Slide navigation">
+  <button class="nav-btn" onclick="changeSlide(-1)">&#8249;</button>
+  <div class="slide-dots" id="dots"></div>
+  <button class="nav-btn" onclick="changeSlide(1)">&#8250;</button>
+  <span class="slide-counter" id="counter">1 / 13</span>
+</div>
+
+<script>
+let current = 1;
+const total = document.querySelectorAll('.slide').length;
+const dotsContainer = document.getElementById('dots');
+const counter = document.getElementById('counter');
+for (let i = 1; i <= total; i++) { const dot = document.createElement('div'); dot.className = 'dot' + (i === 1 ? ' active' : ''); dot.onclick = () => goToSlide(i); dotsContainer.appendChild(dot); }
+function goToSlide(n) {
+  const prev = document.querySelector('.slide.active');
+  const next = document.querySelector(`.slide[data-slide="${n}"]`);
+  if (prev) prev.classList.remove('active');
+  if (next) { next.classList.add('active'); animateSlide(next); }
+  current = n; updateNav();
+}
+function changeSlide(dir) { let next = current + dir; if (next < 1) next = total; if (next > total) next = 1; goToSlide(next); }
+function updateNav() { document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i + 1 === current)); counter.textContent = `${current} / ${total}`; }
+document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); changeSlide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); changeSlide(-1); } });
+function animateSlide(slide) {
+  slide.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transition = 'none'; el.style.opacity = '0'; el.style.transform = 'translateY(18px)'; el.offsetHeight;
+    const d = i * 0.08; el.style.transition = `opacity .35s ease ${d}s, transform .35s ease ${d}s`; el.style.opacity = '1'; el.style.transform = 'translateY(0)';
+  });
+}
+animateSlide(document.querySelector('.slide.active'));
+</script>
+</body>
+</html>
